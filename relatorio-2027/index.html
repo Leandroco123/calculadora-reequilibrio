@@ -294,8 +294,104 @@
     body { background: none; }
     .folha { margin: 0; box-shadow: none; }
   }
+  /* ---------- CELULAR: leitura contínua, sem folhas A4 ---------- */
   @media screen and (max-width: 840px) {
-    body { zoom: .5; }
+    body { background: var(--papel); }
+    .folha { width: auto; height: auto; margin: 0; box-shadow: none; }
+
+    .capa { min-height: 100svh; padding-bottom: 96px; }
+    .capa .conteudo { position: relative; inset: auto; padding: 32px 22px 0; }
+    .capa .logo { width: 170px; }
+    .capa .rotulo { margin-top: 56px; font-size: 12.5px; }
+    .capa h1 { font-size: 31px; line-height: 1.12; margin-top: 18px; }
+    .capa .data { font-size: 14px; margin-top: 18px; }
+    .capa .tese { position: relative; left: auto; right: auto; bottom: auto; margin: 44px 22px 0; padding: 4px 0 4px 16px; font-size: 18px; }
+    .capa .faixa { height: 64px; }
+
+    .cab { height: 56px; padding: 0 18px; }
+    .cab img { height: 28px; }
+    .cab .titulo-cab { font-size: 12px; letter-spacing: .12em; }
+    .interna:not(.abertura) .cab, .rod { display: none; }
+    .miolo { padding: 28px 18px 36px !important; }
+    .interna:not(.abertura) .miolo { border-top: 1px solid var(--borda); }
+
+    .sobretitulo { font-size: 12.5px; }
+    .abertura .destaque { padding: 24px 20px; }
+    .abertura .destaque p { font-size: 21px; }
+    .mapa { margin-top: 32px; }
+    .mapa .grade { grid-template-columns: 1fr; gap: 10px; }
+    .vetor { padding: 12px 14px; gap: 14px; }
+    .vetor .ic { width: 42px; height: 42px; }
+    .vetor .ic svg { width: 22px; height: 22px; }
+    .vetor .n { font-size: 13px; }
+    .vetor .t { font-size: 16px; }
+    .numeros { margin-top: 32px; padding: 22px 20px; }
+    .numeros .linha { grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+    .numeros .cel, .numeros .cel:first-child { border-left: 0; padding: 0; }
+    .numeros .v { font-size: 26px; }
+    .numeros .v small { font-size: 14px; }
+    .numeros .l { font-size: 13px; }
+
+    .secao { padding-left: 0; margin-bottom: 40px; }
+    .secao .badge { position: relative; width: 48px; height: 48px; margin-bottom: 14px; }
+    .secao .badge svg { width: 24px; height: 24px; }
+    .secao .badge::after { width: 24px; height: 24px; font-size: 12px; right: -8px; bottom: -6px; }
+    .secao h2 { font-size: 23px; margin: 0 0 14px; }
+    .secao p { font-size: 16.5px; line-height: 1.65; text-align: left; margin-bottom: 14px; }
+    .fonte { font-size: 13px; }
+    .fonte svg { width: 14px; height: 14px; }
+    .ressalva { font-size: 15px !important; padding: 12px 16px; }
+
+    .painel, .painel.compacto { padding: 18px 16px; }
+    .painel .tit-painel { font-size: 12.5px; letter-spacing: .1em; margin-bottom: 14px; }
+    .barra { grid-template-columns: 1fr auto; gap: 6px 12px; margin-bottom: 14px; }
+    .barra .rot { grid-column: 1 / -1; font-size: 13.5px; }
+    .barra .trilho, .painel.compacto .trilho { height: 22px; }
+    .barra .val { font-size: 16px; }
+    .delta { font-size: 13px; padding: 6px 12px; }
+
+    .kpis.k2, .kpis.k3 { grid-template-columns: 1fr; gap: 10px; }
+    .kpi { padding: 16px 18px; }
+    .kpi .v { font-size: 28px; white-space: normal; }
+    .kpi .v[style] { font-size: 20px !important; }
+    .kpi .v small { font-size: 15px; }
+    .kpi .l { font-size: 14px; }
+
+    .linha-tempo::before { top: 15px; }
+    .marco { padding-top: 40px; padding-right: 10px; }
+    .marco::before { width: 20px; height: 20px; top: 5px; }
+    .marco .ano { font-size: 20px; }
+    .marco .d { font-size: 13px; }
+
+    .chips { gap: 8px; }
+    .chip { font-size: 13.5px; padding: 6px 12px; }
+    .chip::before { width: 6px; height: 6px; }
+
+    .passos { grid-template-columns: 1fr; gap: 8px; }
+    .passo { padding: 12px 16px; }
+    .passo .pn { font-size: 13px; }
+    .passo .pt { font-size: 17px; }
+    .passo:not(:last-child)::after { display: none; }
+
+    .banda { height: 150px; margin: 0 -18px 36px; }
+    .banda.topo-banda { margin-top: -28px; }
+    .banda .leg { left: 18px; font-size: 12.5px; }
+    .banda .leg b { font-size: 24px; }
+
+    .conclusao { padding-bottom: 72px; }
+    .conclusao .foto { height: 340px; }
+    .conclusao .veu { height: 342px; }
+    .conclusao .conteudo { position: relative; left: auto; right: auto; top: auto; padding: 230px 22px 0; }
+    .conclusao h2 { font-size: 31px; }
+    .conclusao p { font-size: 16.5px; text-align: left; }
+    .conclusao p.forte { font-size: 19px; padding-left: 16px; }
+    .conclusao .pilares { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+    .conclusao .pilar { font-size: 14px; padding: 16px 12px; }
+    .conclusao .pilar svg { width: 26px; height: 26px; }
+    .conclusao .assin { position: relative; left: auto; right: auto; bottom: auto; margin: 40px 22px 0; padding-top: 22px; }
+    .conclusao .assin img { height: 48px; }
+    .conclusao .assin .txt { font-size: 12px; letter-spacing: .14em; }
+    .conclusao .faixa { height: 48px; }
   }
 </style>
 </head>
